@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laxmi Narayan Enterprise</title>
+  <style>
+    :root {
+      --bg: #050609;
+      --card: #0e111b;
+      --text: #f4f6ff;
+      --muted: #9ea7c2;
+      --pink: #ff2a85;
+      --cyan: #00e5ff;
+      --amber: #ffb800;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: #090b12; padding: 16px 6%; border-bottom: 1px solid #1d2233;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .logo { color: var(--cyan); font-weight: bold; font-size: 1.2rem; text-shadow: 0 0 10px rgba(0,229,255,0.4); }
+    nav a { color: var(--text); text-decoration: none; margin-left: 18px; font-size: 0.95rem; }
+    .hero { text-align: center; padding: 68px 6% 42px; }
+    .hero h1 { font-size: 2.4rem; margin-bottom: 12px; }
+    .hero h1 span { color: var(--pink); text-shadow: 0 0 16px rgba(255,42,133,0.45); }
+    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 24px; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 8px; text-decoration: none;
+      font-weight: bold; background: var(--pink); color: #fff; border: none; cursor: pointer;
+    }
+    section { padding: 45px 6%; }
+    h2 { font-size: 1.6rem; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border-radius: 14px; border: 1px solid #1d2233;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+
+    /* DARK GLOW PHOTO FRAME */
+    .img-wrap {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background: #000;
+      overflow: hidden;
+      border-bottom: 1px solid #1d2233;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.72) contrast(1.65) saturate(1.35);
+      transition: opacity 0.5s ease, transform 0.3s ease;
+    }
+    /* WiFi Scrolling Board: straight & focused on red LED display */
+    .wifi-img {
+      transform: rotate(-90deg) scale(1.42) !important;
+      filter: brightness(0.78) contrast(1.85) saturate(1.45) !important;
+    }
+    .card:hover .img-wrap img:not(.wifi-img) {
+      transform: scale(1.04);
+    }
+    /* Strong dark edge vignette to hide background clutter */
+    .img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, transparent 42%, rgba(0, 0, 0, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    /* Merged Open & Close Auto-Switch Styles */
+    .dual-img {
+      position: absolute;
+      inset: 0;
+    }
+    .badge-live {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.78);
+      border: 1px solid #333;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .card-body { padding: 18px; }
+    .card h3 { color: var(--amber); margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+    .card a { color: var(--cyan); text-decoration: none; font-weight: bold; }
+
+    .neon-box { background: var(--card); padding: 26px; border-radius: 14px; text-align: center; border: 1px solid #1d2233; }
+    .neon-text {
+      margin: 18px 0; padding: 32px 12px; background: #020305; border-radius: 10px;
+      font-size: 2.2rem; font-weight: bold; color: #ff2a85; text-shadow: 0 0 15px #ff2a85;
+    }
+    input { padding: 10px 14px; border-radius: 8px; border: 1px solid #2b3247; background: #070910; color: #fff; }
+    .contact-card { background: var(--card); padding: 24px; border-radius: 14px; border: 1px solid #1d2233; }
+    .contact-card p { margin: 8px 0; color: var(--muted); }
+    .contact-card strong { color: var(--text); }
+    footer { text-align: center; padding: 22px; color: var(--muted); border-top: 1px solid #1d2233; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Laxmi Narayan Enterprise</div>
+    <nav>
+      <a href="#signs">Our Work</a>
+      <a href="#preview">Live Preview</a>
+      <a href="#contact">Address & Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Custom Signage & <span>Neon Glow</span></h1>
+    <p>All types of signage — LED Neon Flex, 3D Acrylic Boards, Open & Close Signs, and WiFi Scrolling Boards available in bulk at reasonable prices.</p>
+    <a class="btn wa-btn" data-msg="Hello Laxmi Narayan Enterprise, I want to enquire about signage." href="#" target="_blank">Order on WhatsApp</a>
+  </section>
+
+  <section id="signs">
+    <h2>Our Signage Work</h2>
+    <div class="grid">
+      <!-- 1. LED Neon Flex -->
+      <div class="card">
+        <div class="img-wrap">
+          <img src="neon.jpeg" alt="LED Neon Flex" />
+        </div>
+        <div class="card-body">
+          <h3>LED Neon Flex</h3>
+          <p>Custom neon shapes, names, logos, and festive wall signs with bright glow.</p>
+          <a class="wa-btn" data-msg="Hi, I need a quote for LED Neon Flex." href="#" target="_blank">Enquire →</a>
+        </div>
+      </div>
+
+      <!-- 2. 3D Acrylic Boards -->
+      <div class="card">
+        <div class="img-wrap">
+          <img src="acrylic.jpeg" alt="Acrylic LED Boards" />
+        </div>
+        <div class="card-body">
+          <h3>3D Acrylic LED Boards</h3>
+          <p>High-brightness 3D acrylic storefront boards, nameplates, and custom branding.</p>
+          <a class="wa-btn" data-msg="Hi, I need a quote for 3D Acrylic LED Boards." href="#" target="_blank">Enquire →</a>
+        </div>
+      </div>
+
+      <!-- 3. Merged Open & Close Sign (Auto-switching Green OPEN / Red CLOSE) -->
+      <div class="card">
+        <div class="img-wrap" onclick="toggleOpenClose()" title="Click to switch OPEN / CLOSE">
+          <span class="badge-live" id="oc-label">OPEN / CLOSE</span>
+          <img class="dual-img" id="img-open" src="open.jpeg" alt="Open Sign" style="opacity: 1;" />
+          <img class="dual-img" id="img-close" src="close.jpeg" alt="Close Sign" style="opacity: 0;" />
+        </div>
+        <div class="card-body">
+          <h3>Open & Close Signs</h3>
+          <p>Bright dual-mode LED Open & Close signs for shops, cafes, and bulk orders.</p>
+          <a class="wa-btn" data-msg="Hi, I need details for Open and Close Signs." href="#" target="_blank">Enquire →</a>
+        </div>
+      </div>
+
+      <!-- 4. WiFi Scrolling Boards -->
+      <div class="card">
+        <div class="img-wrap">
+          <img class="wifi-img" src="wifi.jpeg" alt="WiFi Scrolling Boards" />
+        </div>
+        <div class="card-body">
+          <h3>WiFi Scrolling Boards</h3>
+          <p>Programmable LED scrolling display boards easily editable via WiFi for offers & alerts.</p>
+          <a class="wa-btn" data-msg="Hi, I need details for WiFi Scrolling Boards." href="#" target="_blank">Enquire →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preview">
+    <div class="neon-box">
+      <h2>Live Neon Sign Preview</h2>
+      <p style="color: var(--muted);">Type text below to preview neon glow:</p>
+      <div class="neon-text" id="neon-display">OPEN</div>
+      <input type="text" id="neon-input" placeholder="Enter your text..." />
+      <button class="btn" onclick="changeColor('#ff2a85')">Pink</button>
+      <button class="btn" style="background:#00e5ff; color:#000;" onclick="changeColor('#00e5ff')">Cyan</button>
+      <button class="btn" style="background:#ffb800; color:#000;" onclick="changeColor('#ffb800')">Yellow</button>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Address & Contact</h2>
+    <div class="contact-card">
+      <p><strong>Address:</strong> <span id="out-address"></span></p>
+      <p><strong>Phone / WhatsApp:</strong> <span id="out-phone"></span></p>
+      <p><strong>Timings:</strong> <span id="out-hours"></span></p>
+      <br />
+      <a class="btn wa-btn" data-msg="Hello, please share your signage catalogue." href="#" target="_blank">Chat on WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>Laxmi Narayan Enterprise • Bulk & Retail Signage</footer>
+
+  <!-- =========================================================
+       SIRF IN 3 LINES MEIN APNI DETAILS LIKHEIN:
+       ========================================================= -->
+  <script>
+    const whatsapp = "919876543210"; // 1. 91 ke saath apna WhatsApp number likhein
+    const address  = "Yahan apna shop/office address likhein"; // 2. Apna address likhein
+    const hours    = "Mon-Sat: 10 AM - 8 PM"; // 3. Apni timing likhein
+
+    // --- Neeche kuch mat badlein ---
+    document.getElementById("out-address").textContent = address;
+    document.getElementById("out-phone").textContent = "+" + whatsapp;
+    document.getElementById("out-hours").textContent = hours;
+
+    document.querySelectorAll(".wa-btn").forEach(btn => {
+      btn.href = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(btn.dataset.msg);
+    });
+
+    // Open / Close Auto Toggle
+    let isOpen = true;
+    function toggleOpenClose() {
+      isOpen = !isOpen;
+      document.getElementById("img-open").style.opacity = isOpen ? "1" : "0";
+      document.getElementById("img-close").style.opacity = isOpen ? "0" : "1";
+    }
+    setInterval(toggleOpenClose, 2200);
+
+    // Live Neon Preview
+    const inp = document.getElementById("neon-input");
+    const disp = document.getElementById("neon-display");
+    inp.addEventListener("input", () => {
+      disp.textContent = inp.value.trim() || "OPEN";
+    });
+    function changeColor(col) {
+      disp.style.color = col;
+      disp.style.textShadow = "0 0 15px " + col;
+    }
+  </script>
+</body>
+</html>
